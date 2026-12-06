@@ -23,7 +23,7 @@ public class Pessoa implements Serializable {
 
 	private String sobrenome;
 	private Integer idade;
-	@OneToMany(mappedBy = "pessoa",fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "pessoa",fetch = FetchType.LAZY,orphanRemoval = true)
 	private List<Telefone> telefones;
 	
 	public Integer getIdade() {
