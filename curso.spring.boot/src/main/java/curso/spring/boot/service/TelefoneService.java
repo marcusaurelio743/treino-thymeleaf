@@ -1,0 +1,18 @@
+package curso.spring.boot.service;
+
+import java.util.logging.Logger;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import curso.spring.boot.repository.TelefoneRepository;
+
+@Service
+public class TelefoneService {
+	
+	@Autowired
+	private TelefoneRepository telefoneRepository;
+	
+	private Logger logger = Logger.getLogger(TelefoneService.class.getName());
+	
+}
