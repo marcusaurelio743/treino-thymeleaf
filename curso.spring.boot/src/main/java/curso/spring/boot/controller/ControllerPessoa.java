@@ -20,6 +20,7 @@ public class ControllerPessoa {
 	
 	// caminho padrão que a aplicação vai redirecionar para o cadastro de pessoa
 	private static  final String PATH="cadastro/cadastropessoa";
+	private static  final String PATH_TELEFONES="cadastro/telefones";
 	
 	@Autowired
 	private PessoaService pessoaService;
@@ -81,5 +82,16 @@ public class ControllerPessoa {
 		modelAndView.addObject("pessoaobj", new Pessoa());
 		modelAndView.addObject("pessoas", pessoaService.listarPessoaPorNome(pesquisarNome));
 		return modelAndView;
+	}
+	
+	@GetMapping(value = "/telefones/{idPessoa}")
+	public ModelAndView cadastroTelefones(@PathVariable("idPessoa") Long idPessoa) {
+		logger.info("carregando dados da pessoa para tela telefones:"+idPessoa);
+		Pessoa pessoaobj = pessoaService.buscaPorId(idPessoa);
+		ModelAndView modelAndView = new ModelAndView(PATH_TELEFONES);
+		modelAndView.addObject("pessoaobj", pessoaobj);
+		
+		return modelAndView;
+		
 	}
 }

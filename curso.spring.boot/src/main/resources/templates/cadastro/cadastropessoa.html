@@ -117,7 +117,11 @@
 	  		<tbody>
 				<tr th:each = "pessoa : ${pessoas}">
 					<td th:text = "${pessoa.id}"></td>
-					<td th:text = "${pessoa.nome}"></td>
+					<td >
+						<a th:href="@{/telefones/{idPessoa}(idPessoa=${pessoa.id})}">
+							<span th:text = "${pessoa.nome}"></span>
+						</a>
+					</td>
 					<td th:text = "${pessoa.sobrenome}"></td>
 					<td th:text = "${pessoa.idade}"></td>
 					<td><a th:href="@{/editarPessoa/{idPessoa}(idPessoa=${pessoa.id})}" class="btn btn-warning">Editar</a></td>
