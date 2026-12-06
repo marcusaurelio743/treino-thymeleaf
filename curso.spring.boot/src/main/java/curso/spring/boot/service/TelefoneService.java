@@ -1,5 +1,6 @@
 package curso.spring.boot.service;
 
+import java.util.List;
 import java.util.logging.Logger;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,5 +20,11 @@ public class TelefoneService {
 	public Telefone salvar(Telefone telefone) {
 		logger.info("Salvando Telefone");
 		return telefoneRepository.save(telefone);
+	}
+	
+	public List<Telefone> getTelefones(Long idUser){
+		logger.info("buscando Telefones do usuario: "+idUser);
+		
+		return telefoneRepository.buscaTelefonesUser(idUser);
 	}
 }

@@ -1,5 +1,6 @@
 package curso.spring.boot.controller;
 
+import java.util.List;
 import java.util.logging.Logger;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -104,8 +105,9 @@ public class ControllerPessoa {
 		
 		telefoneService.salvar(telefoneUser);
 		logger.info("telefone: "+telefoneUser);
+		List<Telefone> telefones = telefoneService.getTelefones(idPessoa);
 		modelAndView.addObject("pessoaobj", pessoaobj);
-		
+		modelAndView.addObject("telefones", telefones);
 		
 		return modelAndView;
 		
@@ -115,8 +117,11 @@ public class ControllerPessoa {
 	public ModelAndView carregarTelaTelefones(@PathVariable("idPessoa") Long idPessoa) {
 		logger.info("carregando dados da pessoa para tela telefones:"+idPessoa);
 		Pessoa pessoaobj = pessoaService.buscaPorId(idPessoa);
+		List<Telefone> telefones = telefoneService.getTelefones(idPessoa);
 		ModelAndView modelAndView = new ModelAndView(PATH_TELEFONES);
+		
 		modelAndView.addObject("pessoaobj", pessoaobj);
+		modelAndView.addObject("telefones", telefones);
 		
 		return modelAndView;
 		
