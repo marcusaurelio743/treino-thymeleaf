@@ -5,6 +5,7 @@ import java.util.logging.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import curso.spring.boot.model.Telefone;
 import curso.spring.boot.repository.TelefoneRepository;
 
 @Service
@@ -15,4 +16,8 @@ public class TelefoneService {
 	
 	private Logger logger = Logger.getLogger(TelefoneService.class.getName());
 	
+	public Telefone salvar(Telefone telefone) {
+		logger.info("Salvando Telefone");
+		return telefoneRepository.save(telefone);
+	}
 }

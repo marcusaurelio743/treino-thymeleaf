@@ -20,24 +20,37 @@
 		  	</div>
 		  </div>
 		
-	</form>
+	
 	<div class="container">
-  	<div class="row justify-content-center ">
-  	<div class="col-8 " style="padding: 10px; margin-top: 10px;">
-			<div class="form-group">
-				<form action="/" method="post">
-					<label for="pesquisar">Nome</label>
-		    		<input type="text" class="form-control" name="pesquisarNome" >
-		    		<small id="idade" class="form-text text-muted">informe um nome para pesquisar</small>
-		    		<button type="submit" class="btn btn-success">Buscar</button>
-		    		<a href="/listarpessoas" class="btn btn-warning">voltar</a>
-				</form>
+  		<div class="row justify-content-center " th:each = "p : ${pessoaobj}">
+  			<div class="container " style="padding: 10px; margin-top: 10px;">
+  		 		<div class="row">
+    				<div class="col">
+						<div class="form-group">
+							<form method="post" th:action="@{/telefones/{idPessoa}(idPessoa=${p.id})}" >
+					 			<div class="row">
+									
+									<div  class="col-6">
+									<label for="telefone">Numero</label>
+		    						<input type="text" class="form-control" name="telefone" >
+		    						</div>
+		    						
+		    						<div  class="col-6">
+		    						<label for="tipo">Tipo</label>
+		    						<input type="text" class="form-control" name="tipo" >
+		    						</div>
+		    					</div>
+		    					<div style="padding: 5px; margin-top: 5px;">
+		    						<button type="submit" class="btn btn-success">Salvar</button>
+		    						<a href="/listarpessoas" class="btn btn-warning">voltar</a>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+		
 			</div>
-		</div>
-		</div>
-		
-		
-		
+	</div>	
 	</div>
 	<script>
 		// Example starter JavaScript for disabling form submissions if there are invalid fields

@@ -78,6 +78,19 @@ public class Telefone {
 		return "Telefone [id=" + id + ", telefone=" + telefone + ", tipo=" + tipo + ", pessoa=" + pessoa + "]";
 	}
 
+	public Telefone(Long id, String telefone, String tipo, Pessoa pessoa) {
+		super();
+		this.id = id;
+		this.telefone = telefone;
+		this.tipo = tipo;
+		this.pessoa = pessoa;
+	}
+
+	public Telefone() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
 	
 
 	

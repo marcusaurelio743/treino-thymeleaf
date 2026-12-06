@@ -13,7 +13,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import curso.spring.boot.model.Pessoa;
+import curso.spring.boot.model.Telefone;
 import curso.spring.boot.service.PessoaService;
+import curso.spring.boot.service.TelefoneService;
 
 @Controller
 public class ControllerPessoa {
@@ -24,6 +26,8 @@ public class ControllerPessoa {
 	
 	@Autowired
 	private PessoaService pessoaService;
+	@Autowired
+	private TelefoneService telefoneService;
 	
 	private Logger logger = Logger.getLogger(ControllerPessoa.class.getName());
 	
@@ -83,9 +87,32 @@ public class ControllerPessoa {
 		modelAndView.addObject("pessoas", pessoaService.listarPessoaPorNome(pesquisarNome));
 		return modelAndView;
 	}
+	@PostMapping(value = "**/telefones/{idPessoa}")
+	public ModelAndView salvarTelefones(
+			@PathVariable("idPessoa") Long idPessoa,
+			@RequestParam("telefone") String telefone,
+			@RequestParam("tipo") String tipo) {
+		
+		ModelAndView modelAndView = new ModelAndView(PATH_TELEFONES);
+		
+		//montar o objeto para salvar
+		Pessoa pessoaobj = pessoaService.buscaPorId(idPessoa);
+		Telefone telefoneUser = new Telefone();
+		telefoneUser.setPessoa(pessoaobj);
+		telefoneUser.setTelefone(telefone);
+		telefoneUser.setTipo(tipo);
+		
+		telefoneService.salvar(telefoneUser);
+		logger.info("telefone: "+telefoneUser);
+		modelAndView.addObject("pessoaobj", pessoaobj);
+		
+		
+		return modelAndView;
+		
+	}
 	
 	@GetMapping(value = "/telefones/{idPessoa}")
-	public ModelAndView cadastroTelefones(@PathVariable("idPessoa") Long idPessoa) {
+	public ModelAndView carregarTelaTelefones(@PathVariable("idPessoa") Long idPessoa) {
 		logger.info("carregando dados da pessoa para tela telefones:"+idPessoa);
 		Pessoa pessoaobj = pessoaService.buscaPorId(idPessoa);
 		ModelAndView modelAndView = new ModelAndView(PATH_TELEFONES);
