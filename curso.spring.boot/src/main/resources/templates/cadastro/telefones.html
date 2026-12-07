@@ -59,7 +59,7 @@
   		 		<div class="row">
     				<div class="col">
 						<div class="form-group">
-							<form method="post" th:action="@{/telefones/{idPessoa}(idPessoa=${p.id})}"  th:object="${telefone}">
+							<form method="post" th:action="@{/telefones/{idPessoa}(idPessoa=${p.id})}" class="needs-validation" novalidate  th:object="${telefone}">
 					 			<div class="row">
 									
 									<input type="hidden" name="id" th:field="*{id}">
@@ -67,11 +67,23 @@
 									<div  class="col-6">
 									<label for="telefone">Numero</label>
 		    						<input type="text" class="form-control" name="telefone" th:field="*{telefone}" required>
+		    							<div class="invalid-feedback">
+        									por favor Informe o Número:
+      									</div>
+      									<div class="valid-feedback">
+        									OK!
+      									</div>
 		    						</div>
 		    						
 		    						<div  class="col-6">
 		    						<label for="tipo">Tipo</label>
 		    						<input type="text" class="form-control" name="tipo" th:field="*{tipo}" required >
+		    						<div class="invalid-feedback">
+        									por favor Informe o Tipo:
+      									</div>
+      									<div class="valid-feedback">
+        									OK!
+      									</div>
 		    						</div>
 		    					</div>
 		    					<div style="padding: 5px; margin-top: 5px;">
