@@ -1,9 +1,11 @@
 package curso.spring.boot.model;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -23,8 +25,8 @@ public class Pessoa implements Serializable {
 
 	private String sobrenome;
 	private Integer idade;
-	@OneToMany(mappedBy = "pessoa",fetch = FetchType.LAZY,orphanRemoval = true)
-	private List<Telefone> telefones;
+	@OneToMany(mappedBy = "pessoa",cascade = CascadeType.ALL,fetch = FetchType.LAZY,orphanRemoval = true)
+	private List<Telefone> telefones = new ArrayList<>();
 	
 	public Integer getIdade() {
 		return idade;
