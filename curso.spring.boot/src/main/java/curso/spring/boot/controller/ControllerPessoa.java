@@ -92,7 +92,8 @@ public class ControllerPessoa {
 	public ModelAndView salvarTelefones(
 			@PathVariable("idPessoa") Long idPessoa,
 			@RequestParam("telefone") String telefone,
-			@RequestParam("tipo") String tipo) {
+			@RequestParam("tipo") String tipo,
+			@RequestParam(value = "id", required = false) Long id) {
 		
 		ModelAndView modelAndView = new ModelAndView(PATH_TELEFONES);
 		
@@ -100,14 +101,17 @@ public class ControllerPessoa {
 		Pessoa pessoaobj = pessoaService.buscaPorId(idPessoa);
 		Telefone telefoneUser = new Telefone();
 		telefoneUser.setPessoa(pessoaobj);
+		telefoneUser.setId(id);
 		telefoneUser.setTelefone(telefone);
 		telefoneUser.setTipo(tipo);
 		
 		telefoneService.salvar(telefoneUser);
+		Telefone telefoneuser = new Telefone();
 		logger.info("telefone: "+telefoneUser);
 		List<Telefone> telefones = telefoneService.getTelefones(idPessoa);
 		modelAndView.addObject("pessoaobj", pessoaobj);
 		modelAndView.addObject("telefones", telefones);
+		modelAndView.addObject("telefone",telefoneuser );
 		
 		return modelAndView;
 		
@@ -119,9 +123,10 @@ public class ControllerPessoa {
 		Pessoa pessoaobj = pessoaService.buscaPorId(idPessoa);
 		List<Telefone> telefones = telefoneService.getTelefones(idPessoa);
 		ModelAndView modelAndView = new ModelAndView(PATH_TELEFONES);
-		
+		Telefone telefone = new Telefone();
 		modelAndView.addObject("pessoaobj", pessoaobj);
 		modelAndView.addObject("telefones", telefones);
+		modelAndView.addObject("telefone",telefone);
 		
 		return modelAndView;
 		
@@ -136,8 +141,26 @@ public class ControllerPessoa {
 		Pessoa pessoaobj = pessoaService.buscaPorId(idPessoa);
 		logger.info("pessoaId: "+idPessoa);
 		logger.info("IdFone: "+id);
+		Telefone telefone = new Telefone();
 		modelAndView.addObject("telefones", telefones);
 		modelAndView.addObject("pessoaobj", pessoaobj);
+		modelAndView.addObject("telefone",telefone );
+		return modelAndView;
+	}
+	@GetMapping(value="/editarTelefone/{idPessoa}/{id}")
+	public ModelAndView editarTelefone(@PathVariable("idPessoa") Long idPessoa,
+			@PathVariable("id") Long id) {
+		
+		ModelAndView modelAndView = new ModelAndView(PATH_TELEFONES);	
+		
+		List<Telefone> telefones = telefoneService.getTelefones(idPessoa);
+		Pessoa pessoaobj = pessoaService.buscaPorId(idPessoa);
+		Telefone telefone = telefoneService.buscaPorId(id);
+		logger.info("pessoaId: "+idPessoa);
+		logger.info("IdFone: "+id);
+		modelAndView.addObject("telefones", telefones);
+		modelAndView.addObject("pessoaobj", pessoaobj);
+		modelAndView.addObject("telefone", telefone);
 		return modelAndView;
 	}
 }

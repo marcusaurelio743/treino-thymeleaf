@@ -59,17 +59,19 @@
   		 		<div class="row">
     				<div class="col">
 						<div class="form-group">
-							<form method="post" th:action="@{/telefones/{idPessoa}(idPessoa=${p.id})}" >
+							<form method="post" th:action="@{/telefones/{idPessoa}(idPessoa=${p.id})}"  th:object="${telefone}">
 					 			<div class="row">
+									
+									<input type="hidden" name="id" th:field="*{id}">
 									
 									<div  class="col-6">
 									<label for="telefone">Numero</label>
-		    						<input type="text" class="form-control" name="telefone" >
+		    						<input type="text" class="form-control" name="telefone" th:field="*{telefone}" required>
 		    						</div>
 		    						
 		    						<div  class="col-6">
 		    						<label for="tipo">Tipo</label>
-		    						<input type="text" class="form-control" name="tipo" >
+		    						<input type="text" class="form-control" name="tipo" th:field="*{tipo}" required >
 		    						</div>
 		    					</div>
 		    					<div style="padding: 5px; margin-top: 5px;">
@@ -100,7 +102,13 @@
 	  						<td th:text="${telefone.id}"></td>
 	  						<td th:text="${telefone.telefone}"></td>
 	  						<td th:text="${telefone.tipo}"></td>
-	  						<td th:text="Editar"></td>
+	  						<td>
+	  							
+	  							<a th:href="@{/editarTelefone/{idPessoa}/{id}(idPessoa=${telefone.pessoa.id}, id=${telefone.id})}">
+	  								Editar
+	  							</a>
+	  						</td>
+	  						
 	  						<td>
 						<button type="button" 
 							 th:data-id="${telefone.id}"
