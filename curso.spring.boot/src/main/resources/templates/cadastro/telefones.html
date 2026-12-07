@@ -5,6 +5,38 @@
 <title>Pagina de cadastro pessoa</title>
 <link rel="stylesheet" href="/bootstrap-4.6.2-dist/css/bootstrap.min.css" >
 
+<style type="text/css">
+	.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+</style>
+
 </head>
 <body>
 	
@@ -68,6 +100,18 @@
 	  						<td th:text="${telefone.id}"></td>
 	  						<td th:text="${telefone.telefone}"></td>
 	  						<td th:text="${telefone.tipo}"></td>
+	  						<td th:text="Editar"></td>
+	  						<td>
+						<button type="button" 
+							 th:data-id="${telefone.id}"
+							 th:data-id-pessoa="${telefone.pessoa.id}"
+							 class="btn btn-danger"
+							 onclick="confirmarExclusao(this)"
+								 
+						>
+							 Deletar
+						</button>
+					</td>
 	  					</tr>
 	  				</tbody>
 	  			</table>
@@ -94,13 +138,50 @@
 	  }, false);
 	})();
 		
-	
+	function confirmarExclusao(botao) {
+
+	    const id = botao.getAttribute("data-id");
+	    
+	    const idPessoa = botao.getAttribute("data-id-pessoa");
+
+	    let dialog = document.getElementById("dialogExcluir");
+
+	    let btnExcluir = document.getElementById("btnConfirmarExcluir");
+
+	    btnExcluir.href = "/deletarTelefone/" + idPessoa+"/"+id;
+
+	    dialog.style.display = "flex";
+	}
+
+	function fecharDialog() {
+
+	    document.getElementById("dialogExcluir").style.display = "none";
+
+	}
 		
 </script>
 	<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
     <script src="/bootstrap-4.6.2-dist/js/bootstrap.bundle.min.js" ></script>
     
-    
+    <div id="dialogExcluir" class="modal">
+    <div class="modal-content">
+
+        <h3>Confirmar exclusão</h3>
+
+        <p>Tem certeza que deseja excluir esta pessoa?</p>
+
+        <div class="modal-buttons">
+            <button onclick="fecharDialog()" class="btn btn-secondary">
+                Cancelar
+            </button>
+
+            <a id="btnConfirmarExcluir" class="btn btn-danger">
+                Sim, excluir
+            </a>
+        </div>
+
+    </div>
+</div>
 	
 </body>
 </html>

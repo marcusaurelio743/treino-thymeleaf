@@ -126,4 +126,18 @@ public class ControllerPessoa {
 		return modelAndView;
 		
 	}
+	@GetMapping(value="/deletarTelefone/{idPessoa}/{id}")
+	public ModelAndView deletarTelefones(@PathVariable("idPessoa") Long idPessoa,
+			@PathVariable("id") Long id) {
+		
+		ModelAndView modelAndView = new ModelAndView(PATH_TELEFONES);	
+		telefoneService.deletar(id);
+		List<Telefone> telefones = telefoneService.getTelefones(idPessoa);
+		Pessoa pessoaobj = pessoaService.buscaPorId(idPessoa);
+		logger.info("pessoaId: "+idPessoa);
+		logger.info("IdFone: "+id);
+		modelAndView.addObject("telefones", telefones);
+		modelAndView.addObject("pessoaobj", pessoaobj);
+		return modelAndView;
+	}
 }

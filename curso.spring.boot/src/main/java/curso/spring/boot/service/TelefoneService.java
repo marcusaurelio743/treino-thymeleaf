@@ -27,4 +27,9 @@ public class TelefoneService {
 		
 		return telefoneRepository.buscaTelefonesUser(idUser);
 	}
+
+	public void deletar(Long id) {
+		logger.info("Deletando Telefone pelo id: "+id);
+		telefoneRepository.deleteById(id);
+	}
 }
